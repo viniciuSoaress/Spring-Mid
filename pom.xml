@@ -23,6 +23,7 @@
 	</developers>
     <modules>
         <module>crudSimple</module>
+        <module>authenticationSimple</module>
     </modules>
     <scm>
 		<connection/>
