@@ -25,6 +25,8 @@
         <module>crudSimple</module>
         <module>authenticationSimple</module>
         <module>schemaKafkaSimple</module>
+		<module>kafkaSimpleProducer</module>
+        <module>kafkaSimpleConsumer</module>
     </modules>
     <scm>
 		<connection/>
