@@ -12,23 +12,14 @@ import java.util.UUID;
 @Service
 public class ProducerService {
 
+    private final KafkaTemplate<String, ProductDTO> kafkaTemplate;
     private static final String TOPIC_NAME = "kafka-simple-topic";
-    private static final Logger log = LoggerFactory.getLogger(ProducerService.class);
-    private final KafkaTemplate <String, ProductDTO> kafkaTemplate;
 
     public ProducerService(KafkaTemplate<String, ProductDTO> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public String sendProduct(ProductDTO product){
-        log.info("started send product.", product.id());
-        ProductDTO productDTO = new ProductDTO(
-                UUID.randomUUID(),
-                product.name(),
-                product.price(),
-                product.code()
-        );
-        kafkaTemplate.send(TOPIC_NAME, productDTO);
-        return productDTO.code();
+    public void send(ProductDTO product){
+        this.kafkaTemplate.send(TOPIC_NAME, product.id().toString(), product);
     }
 }

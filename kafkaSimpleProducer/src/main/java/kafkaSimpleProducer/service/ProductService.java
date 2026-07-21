@@ -1,5 +1,6 @@
 package kafkaSimpleProducer.service;
 
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import schemaKafkaSimple.dto.ProductDTO;
 
@@ -14,8 +15,8 @@ public class ProductService {
         this.producerService = producerService;
     }
 
-    public void SendTopic(){
-        ProductDTO product = new ProductDTO(UUID.randomUUID(), "Arroz", "19.0", "1221390");
-        this.producerService.sendProduct(product);
+    public void SendTopic(Dto dto){
+        ProductDTO productDTO = new ProductDTO(UUID.randomUUID(), dto.name(), dto.price(), dto.code());
+        this.producerService.send(productDTO);
     }
 }
